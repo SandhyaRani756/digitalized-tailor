@@ -11,7 +11,8 @@ const orderSchema = new mongoose.Schema({
         enum: ['Pending', 'Accepted', 'Stitching', 'Ready', 'Delivered', 'Cancelled'],
         default: 'Pending'
     },
-    specialDesign: { type: String }
+    specialDesign: { type: String },
+    isReviewed: { type: Boolean, default: false }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Order', orderSchema);

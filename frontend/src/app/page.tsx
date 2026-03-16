@@ -107,23 +107,37 @@ export default function Home() {
                   );
 
                   return (
-                    <Link key={tailor._id} href={`/tailor/${tailor._id}`} className="block p-6 bg-white rounded-xl shadow-sm hover:shadow-lg transition border border-gray-100 group relative">
-                      <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition pr-16">{tailor.shopName}</h3>
+                    <Link key={tailor._id} href={`/tailor/${tailor._id}`} className="block p-6 bg-white rounded-xl shadow-sm hover:shadow-lg transition border border-gray-100 group relative flex flex-col h-full">
+                      <div className="flex-1">
+                        <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition pr-16">{tailor.shopName}</h3>
 
-                      {dist && (
-                        <div className="absolute top-6 right-6 bg-blue-50 text-blue-700 font-bold text-sm px-2 py-1 rounded-md border border-blue-100 flex items-center">
-                          <svg className="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                          {dist} km
+                        {/* Rating display */}
+                        <div className="flex items-center mt-1 space-x-1">
+                          {tailor.rating > 0 ? (
+                            <>
+                              <span className="text-yellow-400 font-bold">★ {tailor.rating}</span>
+                              <span className="text-gray-400 text-sm">({tailor.reviewsCount} reviews)</span>
+                            </>
+                          ) : (
+                            <span className="text-gray-400 text-sm italic">No reviews yet</span>
+                          )}
                         </div>
-                      )}
 
-                      <p className="text-gray-500 mt-2 flex items-center">
-                        <svg className="w-4 h-4 mr-1 pb-0.5 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd"></path></svg>
-                        {tailor.location}
-                      </p>
+                        {dist && (
+                          <div className="absolute top-6 right-6 bg-blue-50 text-blue-700 font-bold text-sm px-2 py-1 rounded-md border border-blue-100 flex items-center">
+                            <svg className="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            {dist} km
+                          </div>
+                        )}
+
+                        <p className="text-gray-500 mt-3 flex items-center">
+                          <svg className="w-4 h-4 mr-1 pb-0.5 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd"></path></svg>
+                          <span className="truncate">{tailor.location}</span>
+                        </p>
+                      </div>
                       <div className="mt-4 flex flex-wrap gap-2">
                         {tailor.services?.map((svc: string, i: number) => (
-                          <span key={i} className="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded-md font-medium">{svc}</span>
+                          <span key={i} className="bg-gradient-to-r from-blue-50 to-indigo-50 text-indigo-700 text-xs px-2.5 py-1 rounded-md font-semibold border border-indigo-100">{svc}</span>
                         ))}
                       </div>
                     </Link>
